@@ -6,6 +6,20 @@ Built as part of the Software Development Practice end examination project.
 
 **Team:** Abhilash Anuku, Saquib Khan, Naman Patel, Veera Venkat Sai Kondaiahpalupu
 
+## Screenshots
+
+![Home page, dark theme](docs/images/home-dark.png)
+
+| Light theme | Live ISS map |
+|---|---|
+| ![Home page, light theme](docs/images/home-light.png) | ![Live ISS map with ground track and night side](docs/images/live-map.png) |
+| **Flight path** | **Velocity and altitude** |
+| ![3D globe with the ground track](docs/images/flight-path.png) | ![Velocity and altitude charts](docs/images/charts.png) |
+
+![Space weather page](docs/images/weather.png)
+
+The maps shown are the built-in fallback, used when Google Maps is not available.
+
 ## Quick start (Windows)
 
 With Python and Node.js installed, from the project folder:
