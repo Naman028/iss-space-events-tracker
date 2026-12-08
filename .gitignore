@@ -1,0 +1,20 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# dependencies and build output
+node_modules/
+Frontend/build/
+.venv/
+
+# caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+pytest-cache-files-*/
+
+# local tooling
+.vscode/
+graphify-out/

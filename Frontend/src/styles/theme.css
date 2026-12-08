@@ -1,0 +1,194 @@
+/* Hand-written theme: colours, sky, cards and layout. */
+
+:root {
+  --space-bg: #0a0e1a;
+  --space-card: #131827;
+  --space-border: #1e2942;
+  --space-accent: #00d4ff;
+  --space-accent-2: #b45aff;
+  --space-accent-3: #ff6b9d;
+  --space-text: #e0e7ff;
+  --space-text-dim: #8b92b8;
+  --wireframe-glow: #00d4ff4d;
+}
+
+body {
+  background-color: var(--space-bg);
+  color: var(--space-text);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.wireframe-box {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  position: relative;
+}
+
+.wireframe-box:before {
+  content: "";
+  background: linear-gradient(45deg, var(--space-accent), var(--space-accent-2));
+  opacity: .1;
+  border-radius: inherit;
+  z-index: -1;
+  position: absolute;
+  inset: -2px;
+}
+
+.wireframe-border {
+  border: 1px solid var(--space-border);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: linear-gradient(135deg, #131827cc, #0a0e1ae6);
+}
+
+.glow-accent {
+  box-shadow: 0 0 20px var(--wireframe-glow), 0 0 40px var(--wireframe-glow);
+}
+
+.glow-text {
+  text-shadow: 0 0 10px var(--space-accent), 0 0 20px var(--space-accent);
+}
+
+.card-3d {
+  transition: transform .3s, box-shadow .3s;
+}
+
+.card-3d:hover {
+  transform: translateY(-5px)rotateX(2deg);
+  box-shadow: 0 20px 40px #00d4ff33, 0 0 60px #b45aff26;
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: .5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.pulse-glow {
+  animation: 2s ease-in-out infinite pulse-glow;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--space-card);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--space-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--space-accent);
+}
+
+/* Menu and theme buttons. */
+.topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; height: 56px; padding: 0 12px; border-bottom: 1px solid var(--space-border); background: #0d1226e6; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+:root[data-theme="light"] .topbar { background: #ffffffe6; }
+@media (min-width: 1024px) {
+  /* No bar: let clicks through everywhere except the button itself. */
+  .topbar, :root[data-theme="light"] .topbar { top: 16px; height: auto; padding: 0 16px; border: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; pointer-events: none; }
+  .topbar button { pointer-events: auto; }
+}
+
+/* Keep headings clear of the top bar and theme button. */
+.page-content { padding-top: 5rem; }
+
+/* White theme. Black (above) is the default. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --space-bg: #ffffff;
+  --space-card: #f4f6fb;
+  --space-border: #d3d9e6;
+  --space-accent: #0369a1;
+  --space-accent-2: #7c3aed;
+  --space-accent-3: #be185d;
+  --space-text: #0f172a;
+  --space-text-dim: #475569;
+}
+:root[data-theme="light"] .glow-text { text-shadow: none; }
+:root[data-theme="light"] .card-3d:hover { box-shadow: 0 12px 28px #0f172a1f; }
+:root[data-theme="light"] .text-yellow-300,
+:root[data-theme="light"] .text-yellow-400 { color: #854d0e; }
+:root[data-theme="light"] .text-green-300,
+:root[data-theme="light"] .text-green-400 { color: #166534; }
+:root[data-theme="light"] .text-blue-300,
+:root[data-theme="light"] .text-cyan-400 { color: #075985; }
+:root[data-theme="light"] .text-purple-400 { color: #6b21a8; }
+
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+.hero-text { flex: 3 1 26rem; min-width: 0; }
+.hero-art { flex: 2 1 16rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; margin: 0; }
+.hero-art img { width: 100%; max-width: 360px; height: auto; }
+
+/* One sky behind the whole app. Black theme: deep space. White theme: daytime. */
+.sky { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.sky .stars div { position: absolute; border-radius: 50%; background: #fff; animation: twinkle 3s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: .2; } 50% { opacity: .9; } }
+
+:root .sky {
+  background:
+    radial-gradient(ellipse 55% 45% at 88% 6%, #4c2f9466, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 40% 55%, #17306b55, transparent 70%),
+    radial-gradient(ellipse 60% 45% at 8% 96%, #0e749055, transparent 70%),
+    linear-gradient(180deg, #050814 0%, #0a0f22 55%, #0b1430 100%);
+}
+:root[data-theme="light"] .sky {
+  background:
+    radial-gradient(ellipse 60% 55% at 100% 0%, #fff0b8 0%, #fff0b866 35%, transparent 70%),
+    linear-gradient(180deg, #8fc9f4 0%, #bfe1fa 38%, #e6f4ff 70%, #fff4e4 100%);
+}
+:root[data-theme="light"] .sky .stars { display: none; }
+/* Soft clouds, drifting slowly. */
+:root[data-theme="light"] .sky::before {
+  content: "";
+  position: absolute;
+  inset: 0 -10%;
+  background:
+    radial-gradient(ellipse 14% 6% at 20% 18%, #ffffffe6, transparent 70%),
+    radial-gradient(ellipse 10% 8% at 27% 15%, #ffffffd9, transparent 70%),
+    radial-gradient(ellipse 18% 7% at 68% 42%, #ffffffcc, transparent 70%),
+    radial-gradient(ellipse 11% 8% at 75% 38%, #ffffffb3, transparent 70%),
+    radial-gradient(ellipse 22% 8% at 38% 76%, #ffffffd9, transparent 70%),
+    radial-gradient(ellipse 15% 7% at 90% 90%, #ffffffcc, transparent 70%);
+  animation: drift 60s ease-in-out infinite alternate;
+}
+@keyframes drift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+@media (prefers-reduced-motion: reduce) {
+  .sky::before, .sky .stars div { animation: none !important; }
+}
+
+/* Cards and sidebar are glass, so the sky shows through the whole page. */
+:root .wireframe-border { background: linear-gradient(135deg, #151c33b8, #0b1022c7); border-color: #2a3a63; }
+:root .sidebar { background: #0d1226cc; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+:root[data-theme="light"] .wireframe-border { background: #ffffffc2; border-color: #ffffff; box-shadow: 0 10px 30px #1e5a8a1f; }
+:root[data-theme="light"] .sidebar { background: #ffffffb3; }
+:root[data-theme="light"] { --space-text-dim: #334155; }
+
+/* The browser's default ring is nearly invisible on these backgrounds. */
+:root[data-theme] :focus-visible { outline: 2px solid var(--space-accent); outline-offset: 2px; }
+
+/* Screen sizes the compiled utility classes do not cover. */
+@media (max-width: 639px) { .hero-art img { max-width: 230px; } }
+@media (max-width: 1023px) { .sidebar { padding-top: 56px; } }
+@media (min-width: 1024px) {
+  .home-trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-trio > :last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1280px) {
+  .home-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-trio > :last-child { grid-column: auto; }
+}
+.line-clamp-2 { overflow-wrap: anywhere; }
